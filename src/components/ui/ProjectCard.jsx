@@ -2,9 +2,14 @@ import { GithubIcon, ExternalIcon } from "../icons/Icons";
 
 /**
  * ProjectCard — visual card for a featured project.
+ *
+ * Links: `demo` (one URL, shown as "Live Demo") or `demos` (several, each
+ * `{ label, href }`, e.g. one per app); `source` (one URL) or `sources`
+ * (several, each `{ label, href }`).
  */
 export function ProjectCard({ project }) {
-  const { title, subtitle, description, tech, color, year, demo, source, sources, image } = project;
+  const { title, subtitle, description, tech, color, year, demo, demos, source, sources, image } = project;
+  const demoLinks = demos ?? (demo ? [{ label: "Live Demo", href: demo }] : []);
   const sourceLinks = sources ?? (source ? [{ label: "Source", href: source }] : []);
 
   return (
@@ -43,11 +48,11 @@ export function ProjectCard({ project }) {
           ))}
         </div>
         <div className="card-links">
-          {demo && (
-            <a href={demo} className="card-link" target="_blank" rel="noopener noreferrer">
-              Live Demo <ExternalIcon />
+          {demoLinks.map(({ label, href }) => (
+            <a key={href} href={href} className="card-link" target="_blank" rel="noopener noreferrer">
+              {label} <ExternalIcon />
             </a>
-          )}
+          ))}
           {sourceLinks.map(({ label, href }) => (
             <a key={href} href={href} className="card-link" target="_blank" rel="noopener noreferrer">
               <GithubIcon /> {label}

@@ -18,7 +18,7 @@ export function ProjectsSection() {
       </Reveal>
       <Reveal delay="reveal-d2">
         <p className="section-subtitle">
-          A curated selection of projects I've built — from a native security app to full-stack web platforms.
+          A curated selection of projects I've built — from a native security app to event-driven microservices and full-stack web platforms.
         </p>
       </Reveal>
 
