@@ -1,5 +1,7 @@
 /**
- * Featured projects. Each needs a color (hex) used for the card accent.
+ * Featured projects, newest first. Each needs a color (hex) used for the card
+ * accent. Links: `demo` or `demos: [{ label, href }]`, and `source` or
+ * `sources: [{ label, href }]` (see ProjectCard).
  */
 export const projects = [
   {
@@ -14,6 +16,24 @@ export const projects = [
     sources: [
       { label: "Source", href: "https://github.com/aftabrakinsad/secret_vault" },
       { label: "Releases", href: "https://github.com/aftabrakinsad/secret_vault/releases" },
+    ],
+  },
+  {
+    title: "Pizza Co. Covert 911",
+    subtitle: "Team Project · Event-Driven Microservices",
+    description:
+      "A pizza-ordering app that is secretly a 911 alert for people who can't safely call. The order encodes the emergency, a dispatcher sees it live and sends the nearest responder, and the order tracker quietly confirms help is coming. My part: the responder web app and service (live dispatch alerts, GPS with reverse geocoding, transfer requests) and the CI API tests.",
+    tech: ["React Native", "React", "Spring Boot", "Kafka", "Keycloak", "Socket.IO", "PostgreSQL"],
+    color: "#EF4444",
+    year: "2026",
+    image: "project_bg/pizza_co_covert_911.jpg",
+    demos: [
+      { label: "Order App", href: "https://order.citysecops.com/" },
+      { label: "Dispatch", href: "https://dispatch.citysecops.com/" },
+      { label: "Responder", href: "https://responder.citysecops.com/" },
+    ],
+    sources: [
+      { label: "Source", href: "https://github.com/markangeloracca/Pizza_Co_Covert_911" },
     ],
   },
   {
