@@ -23,7 +23,7 @@ export const experience = [
     company: "Advanced Machine Intelligence Research Lab - AMIR Lab",
     period: "Jan 2026 — Present",
     description:
-      "As a researcher, I focuses on machine learning (ML), artificial intelligence (AI), and data science, with a particular interest in neural networks and their applications in deep learning (DL). My expertise includes working with software engineering, convolutional neural networks (CNNs), artificial neural networks (ANNs), and deep hypercomplex neural networks. My research emphasizes developing and optimizing neural network models to make them more accurate, efficient, adaptable, and suitable for integration into real-world software systems. ",
+      "As a researcher, I focus on machine learning (ML), artificial intelligence (AI), and data science, with a particular interest in neural networks and their applications in deep learning (DL). My expertise includes working with software engineering, convolutional neural networks (CNNs), artificial neural networks (ANNs), and deep hypercomplex neural networks. My research emphasizes developing and optimizing neural network models to make them more accurate, efficient, adaptable, and suitable for integration into real-world software systems. ",
     tags: ["ML", "AI", "Deep Learning", "Hypercomplex Neural Networks", "Optimization"],
   },
   {

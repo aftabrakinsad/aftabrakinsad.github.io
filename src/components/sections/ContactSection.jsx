@@ -6,11 +6,20 @@ import { ArrowIcon, MailIcon, PinIcon } from "../icons/Icons";
 /**
  * ContactSection — side-by-side info + validated contact form.
  *
- * NOTE: this is a mock form. In production, wire `onSubmit` to your
- * backend endpoint, a service like Formspree, or a serverless function.
+ * The site is hosted on GitHub Pages, which has no server to receive form
+ * posts. Instead of pretending to send, the form opens the visitor's own
+ * email app with the message filled in, addressed to `profile.email`.
+ * Nothing is sent until the visitor presses Send there.
  */
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_MESSAGE_LENGTH = 1500; // keeps the mailto: link within what email apps accept
+
+function buildMailto({ name, email, message }) {
+  const subject = `Portfolio message from ${name.trim()}`;
+  const body = `${message.trim()}\n\n—\n${name.trim()}\n${email.trim()}`;
+  return `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 function validate({ name, email, message }) {
   const errors = {};
@@ -19,13 +28,14 @@ function validate({ name, email, message }) {
   else if (!EMAIL_REGEX.test(email)) errors.email = "Enter a valid email address";
   if (!message.trim()) errors.message = "Message is required";
   else if (message.trim().length < 10) errors.message = "Message must be at least 10 characters";
+  else if (message.length > MAX_MESSAGE_LENGTH) errors.message = `Message must be under ${MAX_MESSAGE_LENGTH} characters`;
   return errors;
 }
 
 export function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | sent
+  const [status, setStatus] = useState("idle"); // idle | opened
 
   const handleChange = (field) => (e) => {
     setForm((prev) => ({ ...prev, [field]: e.target.value }));
@@ -34,20 +44,15 @@ export function ContactSection() {
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     const validationErrors = validate(form);
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
 
-    setStatus("sending");
-    // TODO: replace with actual API call
-    await fetch("/api/contact", { method: "POST", body: JSON.stringify(form) });
-    setTimeout(() => {
-      setStatus("sent");
-      setForm({ name: "", email: "", message: "" });
-      setTimeout(() => setStatus("idle"), 3000);
-    }, 1200);
+    // The form is kept filled in, so the visitor can copy it if no email app opens.
+    window.location.href = buildMailto(form);
+    setStatus("opened");
   };
 
   return (
@@ -130,6 +135,7 @@ export function ContactSection() {
                 id="contact-message"
                 className={`form-textarea ${errors.message ? "has-error" : ""}`}
                 placeholder="Tell me about your project..."
+                maxLength={MAX_MESSAGE_LENGTH}
                 value={form.message}
                 onChange={handleChange("message")}
                 aria-invalid={!!errors.message}
@@ -142,19 +148,20 @@ export function ContactSection() {
               )}
             </div>
 
-            <button
-              type="submit"
-              className={`submit-btn ${status === "sent" ? "is-sent" : ""}`}
-              disabled={status === "sending"}
-            >
-              {status === "idle" && (
-                <>
-                  Send Message <ArrowIcon />
-                </>
-              )}
-              {status === "sending" && "Sending..."}
-              {status === "sent" && "Message Sent ✓"}
+            <button type="submit" className="submit-btn">
+              Send via Email <ArrowIcon />
             </button>
+            <p className="form-note" role="status" aria-live="polite">
+              {status === "opened" ? (
+                <>
+                  Your email app should now be open with this message ready. Press Send there to
+                  deliver it. If nothing opened, email me at{" "}
+                  <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+                </>
+              ) : (
+                <>This opens your email app with the message filled in. Nothing is sent until you press Send there.</>
+              )}
+            </p>
           </form>
         </Reveal>
       </div>

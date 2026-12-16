@@ -19,7 +19,7 @@ export const profile = {
   bio: [
     "I'm a Software Developer with 1+ years building high-performance, visually striking web experiences. I specialize in React, Node.js, and cloud architecture — always with an eye on great design.",
     "Previously, I was a Software Developer at Ad Analytica BD Ltd., where I specialized in building system integrations and scaling products from early-stage growth to final client delivery.",
-    "When I'm not coding, you'll find me exploring generative AI, reading reseach papers, walking through the city, or experimenting with specialty coffee.",
+    "When I'm not coding, you'll find me exploring generative AI, reading research papers, walking through the city, or experimenting with specialty coffee.",
   ],
 
   social: {
