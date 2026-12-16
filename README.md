@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="100%" src="./assets/header.svg" alt="Rakin Sad Aftab - Software Engineer, Aspiring ML Engineer, Professional Bug Relocator"/>
+<img width="100%" src="./public/profile/header.svg" alt="Rakin Sad Aftab - Software Engineer, Aspiring ML Engineer, Professional Bug Relocator"/>
 
 <a href="https://git.io/typing-svg">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=58A6FF&center=true&vCenter=true&width=700&lines=while(alive)+%7B+code();+debug();+coffee();+%7D;It+works+on+my+machine+%F0%9F%A4%B7;My+model+has+99%25+accuracy...+on+the+training+set;git+commit+-m+%22final+final+FINAL+v2%22;Turning+caffeine+into+commits+since+2021" alt="Typing SVG" />
