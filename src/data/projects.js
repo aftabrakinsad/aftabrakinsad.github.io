@@ -3,6 +3,20 @@
  */
 export const projects = [
   {
+    title: "Secret Vault",
+    subtitle: "Native App · macOS, iPhone & iPad",
+    description:
+      "Offline vault for passwords, API keys, 2FA recovery codes and SSH keys. Everything is encrypted on the device (AES-256-GCM) and opens only with Touch ID or Face ID. Every edit and delete asks again, and a fingerprint change locks the vault until the owner's recovery phrase confirms it. No network access at all.",
+    tech: ["Swift", "SwiftUI", "CryptoKit", "Keychain", "Argon2id", "Touch ID / Face ID"],
+    color: "#818CF8",
+    year: "2026",
+    image: "project_bg/secret_vault.jpg",
+    sources: [
+      { label: "Source", href: "https://github.com/aftabrakinsad/secret_vault" },
+      { label: "Releases", href: "https://github.com/aftabrakinsad/secret_vault/releases" },
+    ],
+  },
+  {
     title: "Abroad Study Consulting",
     subtitle: "Full-Stack Web Platform",
     description:
