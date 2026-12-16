@@ -2,7 +2,9 @@
 
 A modern, responsive, high-performance personal portfolio built with **React 18** and **Vite**, featuring a fixed bento-style shell with a scrollable main content area, dark/light themes, animated reveals, and a custom cursor.
 
-![Layout](https://img.shields.io/badge/layout-bento%20shell-1a1a2e) ![Framework](https://img.shields.io/badge/React-18-61DAFB) ![Bundler](https://img.shields.io/badge/Vite-5-646CFF)
+![Layout](https://img.shields.io/badge/layout-bento%20shell-1a1a2e) ![Framework](https://img.shields.io/badge/React-18-61DAFB) ![Bundler](https://img.shields.io/badge/Vite-6-646CFF)
+
+Live at **<https://aftabrakinsad.github.io>**.
 
 ---
 
@@ -13,7 +15,7 @@ A modern, responsive, high-performance personal portfolio built with **React 18*
 - **Smooth scroll reveals** — staggered fade + slide animations as content enters the viewport
 - **Custom cursor** — ambient glow + morphing dot (desktop only)
 - **Active section tracking** — nav auto-highlights the section currently in view
-- **Validated contact form** — inline errors, real-time clearing, mock submission state
+- **Contact form** — inline validation; sending opens the visitor's email app with the message filled in (no server needed)
 - **Fully responsive** — desktop grid collapses into a stacked mobile layout with hamburger menu
 - **Accessible** — ARIA labels, keyboard navigation, focus-visible outlines, AAA color contrast
 - **SEO-friendly** — semantic HTML, Open Graph and Twitter Card meta tags
@@ -106,20 +108,16 @@ npm run preview
 
 ## 🚢 Deployment
 
-### Vercel (recommended)
-1. Push the repo to GitHub.
-2. Import the repo on [vercel.com](https://vercel.com/new).
-3. Vercel auto-detects Vite — just click **Deploy**.
+The site is published to **GitHub Pages** by the workflow in `.github/workflows/deploy.yml`:
 
-### Netlify
-1. Push to GitHub.
-2. In Netlify, connect the repo with **Build command** `npm run build` and **Publish directory** `dist`.
+1. Every push to `master` (or a manual **Run workflow**) installs dependencies with `npm ci` and runs
+   `npm run build`.
+2. The `dist/` folder is uploaded as the Pages artifact and deployed to <https://aftabrakinsad.github.io>.
 
-### Any static host
-```bash
-npm run build
-# Upload the contents of `dist/` to your host
-```
+`dist/` is build output and is ignored by git; never commit it. To check a change before pushing, run
+`npm run build && npm run preview`.
+
+In the repository settings, **Pages → Build and deployment → Source** must be set to **GitHub Actions**.
 
 ---
 
@@ -159,18 +157,15 @@ All colors are CSS custom properties in `src/styles/global.css` under `:root` an
 ### 4. Adding a project / research paper
 Just append to the array in `src/data/projects.js` or `src/data/research.js`. Each card needs a `color` hex used for the accent — pick anything.
 
-### 5. Connecting the contact form
-Open `src/components/sections/ContactSection.jsx` and replace the mock timeout in `handleSubmit` with a real endpoint:
+### 5. The contact form
+GitHub Pages only serves static files, so there is no server to receive a form post. The form in
+`src/components/sections/ContactSection.jsx` therefore validates the fields and then opens the visitor's
+email app with a `mailto:` link to `profile.email`, subject and message filled in. Nothing is sent until
+the visitor presses Send in their email app.
 
-```js
-await fetch("/api/contact", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify(form),
-});
-```
-
-Recommended backends: **Formspree**, **Resend**, a **Vercel serverless function**, or **Cloudflare Workers**.
+To receive messages without the visitor's email app, replace `handleSubmit` with a call to a form
+service such as **Formspree**, and only show a success message after the service confirms
+(`response.ok`).
 
 ### 6. Adding new sections
 1. Create `src/components/sections/NewSection.jsx`.

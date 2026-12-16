@@ -19,8 +19,8 @@ export function ResearchSection() {
       </Reveal>
       <Reveal delay="reveal-d2">
         <p className="section-subtitle">
-          Academic publications and technical writing on frontend architecture,
-          distributed systems, and developer experience.
+          Peer-reviewed journal articles, conference papers and book chapters on
+          machine learning, computer vision, IoT, wireless communication and security.
         </p>
       </Reveal>
 

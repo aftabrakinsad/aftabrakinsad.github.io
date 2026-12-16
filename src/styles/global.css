@@ -1499,8 +1499,18 @@ img {
   opacity: 0.6;
 }
 
-.submit-btn.is-sent {
-  background: #22C55E;
+.form-note {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-fg-subtle);
+  margin-top: 12px;
+  max-width: 46ch;
+}
+
+.form-note a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* ══════════════════════════════════════════════════════════════
